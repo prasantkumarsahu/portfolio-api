@@ -8,3 +8,4 @@ local.db
 .vercel/
 .vercel
 .env*
+!.env.example
