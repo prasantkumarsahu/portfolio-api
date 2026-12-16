@@ -1,0 +1,42 @@
+[project]
+name = "portfolio-api"
+version = "0.1.0"
+description = "Backend for prasantkumarsahu.com: the Ask about me chat, blog comments and likes, the contact form and saved chat history."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "alembic>=1.20.1",
+    "fastapi>=0.168.1",
+    "google-genai>=3.10.0",
+    "httpx>=0.29.0",
+    "psycopg[binary]>=3.3.10",
+    "pydantic-settings>=2.16.4",
+    "pydantic[email]>=2.14.4",
+    "pyjwt[crypto]>=2.15.1",
+    "sqlalchemy>=2",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 110
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "ASYNC"]
+# The formatter wraps code; long prompt lines and messages are fine
+ignore = ["E501"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.7",
+    "uvicorn>=0.58.0",
+]
