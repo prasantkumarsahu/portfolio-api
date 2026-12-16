@@ -15,6 +15,7 @@ class Settings(BaseSettings):
     # Supabase project URL, e.g. https://abcd.supabase.co. Sign-in tokens are checked
     # against its public signing keys.
     supabase_url: str = ""
+    supabase_service_role_key: str = ""
     # Only for projects still on the legacy shared JWT secret (HS256).
     supabase_jwt_secret: str = ""
 

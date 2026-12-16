@@ -7,7 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from .auth import CurrentUser
 from .config import get_settings
-from .routers import chat, contact, posts
+from .routers import chat, contact, posts, publishing
 
 logging.basicConfig(level=logging.INFO)
 
@@ -30,6 +30,7 @@ app.add_middleware(
 )
 
 app.include_router(chat.router)
+app.include_router(publishing.router)
 app.include_router(posts.router)
 app.include_router(posts.comments_router)
 app.include_router(contact.router)

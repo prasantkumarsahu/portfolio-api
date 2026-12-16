@@ -1,4 +1,4 @@
-"""Comments and likes on blog posts. Posts live in the site's repo; here they are only slugs."""
+"""Comments and likes for published articles and legacy slugs."""
 
 import uuid
 from datetime import datetime
@@ -12,7 +12,7 @@ from sqlalchemy.orm import Session
 
 from ..auth import CurrentUser, OptionalUser
 from ..db import get_session
-from ..models import Comment, Like
+from ..models import Article, Comment, Like
 from ..rate_limit import RateLimiter, Rule
 from ..security import SameSiteOnly
 
@@ -23,6 +23,16 @@ Slug = Annotated[str, Path(pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*$", max_length=100
 DB = Annotated[Session, Depends(get_session)]
 
 comment_limiter = RateLimiter([Rule(5, 60), Rule(30, 24 * 3600)])
+
+
+def published(slug: Slug, session: DB):
+    if slug.startswith("article-"):
+        post = session.get(Article, slug)
+        if not post or post.state != "published":
+            raise HTTPException(404, "Article not found.")
+
+
+router.dependencies.append(Depends(published))
 
 
 class CommentIn(BaseModel):

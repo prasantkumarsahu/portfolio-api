@@ -60,3 +60,28 @@ Run migrations against Supabase with the session pooler URL (port 5432).
 
 A Vercel project with this repo, the variables from `.env.example`, and the domain
 `api.prasantkumarsahu.com`. `vercel.json` gives the chat 60 seconds for retries.
+
+## Publishing
+
+Apply migrations through 0003 with `uv run alembic upgrade head` before deploying the UI.
+The same Supabase project must supply Auth, Postgres and Storage. Set
+`ADMIN_EMAILS` to a JSON array containing the owner's verified sign-in email.
+Owner accounts publish to the personal blog. Other signed-in users request access
+in the dashboard and publish to the community after approval.
+
+Images default to private database storage and count against the Postgres storage quota.
+For separate object storage, create a **private** Supabase Storage bucket named `blog-images`.
+Set `SUPABASE_SERVICE_ROLE_KEY` only on the API server. Never expose this key in
+the browser. The API accepts JPEG and PNG files up to 3 MB. A public image request
+must reference the published revision. Images from private drafts require the
+author's current access token.
+
+See `/docs` for the `/publishing` endpoints. Draft writes require the latest
+version number. HTTP 409 means the author should preserve unsaved changes before
+reloading. Takedowns retain the last public snapshot for admin restoration.
+
+Views use one session cookie per browser and a unique article/session pair.
+Previews and authenticated self-views are excluded. Daily trends use UTC and
+count retained interactions by creation date. Removing a like, bookmark or
+comment removes it from the historical chart too. Admin totals require SELECT
+access to Supabase's auth.users table.
